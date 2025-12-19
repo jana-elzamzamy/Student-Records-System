@@ -1,0 +1,794 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ui version="4.0">
+ <class>MainWindow</class>
+ <widget class="QMainWindow" name="MainWindow">
+  <property name="geometry">
+   <rect>
+    <x>0</x>
+    <y>0</y>
+    <width>1079</width>
+    <height>725</height>
+   </rect>
+  </property>
+  <property name="windowTitle">
+   <string>MainWindow</string>
+  </property>
+  <property name="styleSheet">
+   <string notr="true">QMainWindow {
+    background-color: #fff5f7;
+}
+
+QWidget#centralwidget {
+    background: qlineargradient(x1:0, y1:0, x2:1, y2:1,
+                stop:0 #fff5f7, stop:1 #ffeef2);
+}
+
+QGroupBox {
+    background-color: #ffffff;
+    border: 3px solid #d9a3b3;
+    border-radius: 10px;
+    margin-top: 20px;
+    padding: 25px;
+    font-weight: bold;
+    font-size: 16px;
+}
+
+QGroupBox::title {
+    color: #8b3a62;
+    subcontrol-origin: margin;
+    left: 20px;
+    padding: 5px 10px;
+    background-color: white;
+    font-size: 17px;
+    font-weight: bold;
+}
+
+QLineEdit {
+    background-color: #ffffff;
+    border: 2px solid #d9a3b3;
+    border-radius: 8px;
+    padding: 12px;
+    font-size: 15px;
+    font-weight: 600;
+    color: #4a2c3a;
+}
+
+QLineEdit:focus {
+    border: 3px solid #c9475e;
+    background-color: #fff5f7;
+}
+
+QDoubleSpinBox {
+    background-color: #ffffff;
+    border: 2px solid #d9a3b3;
+    border-radius: 8px;
+    padding: 10px;
+    font-size: 15px;
+    font-weight: 600;
+    color: #4a2c3a;
+}
+
+QDoubleSpinBox:focus {
+    border: 3px solid #c9475e;
+    background-color: #fff5f7;
+}
+
+QDoubleSpinBox::up-button, QDoubleSpinBox::down-button {
+    background-color: #ffe8ee;
+    border-radius: 3px;
+    width: 25px;
+}
+
+QLabel {
+    color: #5a3a4a;
+    font-size: 15px;
+    font-weight: bold;
+    background-color: transparent;
+}
+
+QTableWidget {
+    background-color: white;
+    border: 3px solid #d9a3b3;
+    border-radius: 10px;
+    gridline-color: #ffe8ee;
+    font-size: 14px;
+    font-weight: 500;
+    color: #4a2c3a;
+    selection-background-color: #c9475e;
+    selection-color: white;
+}
+
+QTableWidget::item {
+    padding: 15px;
+    border-bottom: 1px solid #ffe8ee;
+    color: #4a2c3a;
+}
+
+QTableWidget::item:selected {
+    background-color: #c9475e;
+    color: white;
+    font-weight: bold;
+}
+
+QTableWidget QTableCornerButton::section {
+    background-color: #c9475e;
+    border: none;
+}
+
+QHeaderView {
+    background-color: transparent;
+}
+
+QHeaderView::section {
+    background: qlineargradient(x1:0, y1:0, x2:0, y2:1,
+                stop:0 #c9475e, stop:1 #8b3a62);
+    color: white;
+    padding: 15px;
+    border: none;
+    font-weight: bold;
+    font-size: 15px;
+    border-right: 1px solid #a53f5d;
+}
+
+QHeaderView::section:horizontal {
+    border-right: 1px solid #a53f5d;
+}
+
+QHeaderView::section:vertical {
+    border-bottom: 1px solid #a53f5d;
+}
+
+QHeaderView::section:hover {
+    background: qlineargradient(x1:0, y1:0, x2:0, y2:1,
+                stop:0 #d9576e, stop:1 #9b4a72);
+}
+
+QScrollBar:vertical {
+    background-color: #fff5f7;
+    width: 14px;
+    border-radius: 7px;
+    margin: 0px;
+}
+
+QScrollBar::handle:vertical {
+    background: qlineargradient(x1:0, y1:0, x2:1, y2:0,
+                stop:0 #c9475e, stop:1 #8b3a62);
+    border-radius: 7px;
+    min-height: 30px;
+}
+
+QScrollBar::handle:vertical:hover {
+    background: qlineargradient(x1:0, y1:0, x2:1, y2:0,
+                stop:0 #d9576e, stop:1 #9b4a72);
+}
+
+QScrollBar::add-line:vertical, QScrollBar::sub-line:vertical {
+    height: 0px;
+}
+
+QScrollBar:horizontal {
+    background-color: #fff5f7;
+    height: 14px;
+    border-radius: 7px;
+    margin: 0px;
+}
+
+QScrollBar::handle:horizontal {
+    background: qlineargradient(x1:0, y1:0, x2:0, y2:1,
+                stop:0 #c9475e, stop:1 #8b3a62);
+    border-radius: 7px;
+    min-width: 30px;
+}
+
+QScrollBar::handle:horizontal:hover {
+    background: qlineargradient(x1:0, y1:0, x2:0, y2:1,
+                stop:0 #d9576e, stop:1 #9b4a72);
+}
+
+QScrollBar::add-line:horizontal, QScrollBar::sub-line:horizontal {
+    width: 0px;
+}</string>
+  </property>
+  <widget class="QWidget" name="centralwidget">
+   <widget class="QGroupBox" name="groupBox_studentDetails">
+    <property name="geometry">
+     <rect>
+      <x>10</x>
+      <y>0</y>
+      <width>191</width>
+      <height>581</height>
+     </rect>
+    </property>
+    <property name="title">
+     <string>Student Details</string>
+    </property>
+    <layout class="QVBoxLayout" name="verticalLayout_2">
+     <item>
+      <widget class="QLabel" name="label_1">
+       <property name="text">
+        <string>Roll Number:</string>
+       </property>
+      </widget>
+     </item>
+     <item>
+      <widget class="QLineEdit" name="lineEdit_rollNumber"/>
+     </item>
+     <item>
+      <widget class="QLabel" name="label_2">
+       <property name="text">
+        <string>Name:</string>
+       </property>
+      </widget>
+     </item>
+     <item>
+      <widget class="QLineEdit" name="lineEdit_name"/>
+     </item>
+     <item>
+      <widget class="QLabel" name="label_5">
+       <property name="text">
+        <string>Contact Info:</string>
+       </property>
+      </widget>
+     </item>
+     <item>
+      <widget class="QLineEdit" name="lineEdit_contact"/>
+     </item>
+     <item>
+      <widget class="QLabel" name="label_3">
+       <property name="text">
+        <string>Grade:</string>
+       </property>
+      </widget>
+     </item>
+     <item>
+      <widget class="QDoubleSpinBox" name="doubleSpinBox_grade">
+       <property name="maximum">
+        <double>100.000000000000000</double>
+       </property>
+      </widget>
+     </item>
+     <item>
+      <widget class="QLabel" name="label_4">
+       <property name="text">
+        <string>Attendance % :</string>
+       </property>
+      </widget>
+     </item>
+     <item>
+      <widget class="QDoubleSpinBox" name="doubleSpinBox_attendance">
+       <property name="maximum">
+        <double>100.000000000000000</double>
+       </property>
+      </widget>
+     </item>
+    </layout>
+   </widget>
+   <widget class="QGroupBox" name="groupBox_search">
+    <property name="geometry">
+     <rect>
+      <x>240</x>
+      <y>70</y>
+      <width>771</width>
+      <height>141</height>
+     </rect>
+    </property>
+    <property name="title">
+     <string>Search</string>
+    </property>
+    <layout class="QHBoxLayout" name="horizontalLayout_3">
+     <item>
+      <widget class="QLineEdit" name="lineEdit_search"/>
+     </item>
+     <item>
+      <widget class="QPushButton" name="btn_search">
+       <property name="styleSheet">
+        <string notr="true">QPushButton {
+    background: qlineargradient(x1:0, y1:0, x2:1, y2:0,
+                stop:0 #c9475e, stop:1 #8b3a62);
+    border: none;
+    border-radius: 8px;
+    padding: 12px 24px;
+    font-size: 13px;
+    font-weight: bold;
+    color: white;
+    border: 2px solid #a53f5d;
+}
+
+QPushButton:hover {
+    background: qlineargradient(x1:0, y1:0, x2:1, y2:0,
+                stop:0 #d9576e, stop:1 #9b4a72);
+}
+
+QPushButton:pressed {
+    background: qlineargradient(x1:0, y1:0, x2:1, y2:0,
+                stop:0 #b9374e, stop:1 #7b2a52);
+    padding: 13px 23px 11px 25px;
+}
+```
+
+---
+
+## التأكد من الترتيب في Object Inspector:
+```
+MainWindow
+└── centralwidget
+    └── [Layout]
+        ├── groupBox_studentDetails
+        ├── horizontalLayout (أزرار Add/Update/Delete/Clear)
+        ├── groupBox_search               ← هنا
+        │   ├── lineEdit_search           ← هنا
+        │   └── btn_search                ← هنا
+        ├── tableWidget_students
+        └── horizontalLayout_2 (أزرار Sort/Export/Import)</string>
+       </property>
+       <property name="text">
+        <string>Search</string>
+       </property>
+      </widget>
+     </item>
+    </layout>
+   </widget>
+   <widget class="QWidget" name="horizontalLayoutWidget">
+    <property name="geometry">
+     <rect>
+      <x>240</x>
+      <y>10</y>
+      <width>771</width>
+      <height>47</height>
+     </rect>
+    </property>
+    <layout class="QHBoxLayout" name="horizontalLayout_2">
+     <item>
+      <widget class="QPushButton" name="btn_add">
+       <property name="styleSheet">
+        <string notr="true">QPushButton {
+    background: qlineargradient(x1:0, y1:0, x2:1, y2:0,
+                stop:0 #c9475e, stop:1 #8b3a62);
+    border: none;
+    border-radius: 8px;
+    padding: 12px 24px;
+    font-size: 13px;
+    font-weight: bold;
+    color: white;
+    border: 2px solid #a53f5d;
+}
+
+QPushButton:hover {
+    background: qlineargradient(x1:0, y1:0, x2:1, y2:0,
+                stop:0 #d9576e, stop:1 #9b4a72);
+}
+
+QPushButton:pressed {
+    background: qlineargradient(x1:0, y1:0, x2:1, y2:0,
+                stop:0 #b9374e, stop:1 #7b2a52);
+    padding: 13px 23px 11px 25px;
+}</string>
+       </property>
+       <property name="text">
+        <string>Add Student</string>
+       </property>
+      </widget>
+     </item>
+     <item>
+      <widget class="QPushButton" name="btn_update">
+       <property name="styleSheet">
+        <string notr="true">QPushButton {
+    background: qlineargradient(x1:0, y1:0, x2:1, y2:0,
+                stop:0 #c9475e, stop:1 #8b3a62);
+    border: none;
+    border-radius: 8px;
+    padding: 12px 24px;
+    font-size: 13px;
+    font-weight: bold;
+    color: white;
+    border: 2px solid #a53f5d;
+}
+
+QPushButton:hover {
+    background: qlineargradient(x1:0, y1:0, x2:1, y2:0,
+                stop:0 #d9576e, stop:1 #9b4a72);
+}
+
+QPushButton:pressed {
+    background: qlineargradient(x1:0, y1:0, x2:1, y2:0,
+                stop:0 #b9374e, stop:1 #7b2a52);
+    padding: 13px 23px 11px 25px;
+}</string>
+       </property>
+       <property name="text">
+        <string>Update Student</string>
+       </property>
+      </widget>
+     </item>
+     <item>
+      <widget class="QPushButton" name="btn_delete">
+       <property name="styleSheet">
+        <string notr="true">QPushButton {
+    background: qlineargradient(x1:0, y1:0, x2:1, y2:0,
+                stop:0 #c9475e, stop:1 #8b3a62);
+    border: none;
+    border-radius: 8px;
+    padding: 12px 24px;
+    font-size: 13px;
+    font-weight: bold;
+    color: white;
+    border: 2px solid #a53f5d;
+}
+
+QPushButton:hover {
+    background: qlineargradient(x1:0, y1:0, x2:1, y2:0,
+                stop:0 #d9576e, stop:1 #9b4a72);
+}
+
+QPushButton:pressed {
+    background: qlineargradient(x1:0, y1:0, x2:1, y2:0,
+                stop:0 #b9374e, stop:1 #7b2a52);
+    padding: 13px 23px 11px 25px;
+}</string>
+       </property>
+       <property name="text">
+        <string>Delete Student</string>
+       </property>
+      </widget>
+     </item>
+     <item>
+      <widget class="QPushButton" name="btn_clear">
+       <property name="styleSheet">
+        <string notr="true">QPushButton {
+    background: qlineargradient(x1:0, y1:0, x2:1, y2:0,
+                stop:0 #c9475e, stop:1 #8b3a62);
+    border: none;
+    border-radius: 8px;
+    padding: 12px 24px;
+    font-size: 13px;
+    font-weight: bold;
+    color: white;
+    border: 2px solid #a53f5d;
+}
+
+QPushButton:hover {
+    background: qlineargradient(x1:0, y1:0, x2:1, y2:0,
+                stop:0 #d9576e, stop:1 #9b4a72);
+}
+
+QPushButton:pressed {
+    background: qlineargradient(x1:0, y1:0, x2:1, y2:0,
+                stop:0 #b9374e, stop:1 #7b2a52);
+    padding: 13px 23px 11px 25px;
+}</string>
+       </property>
+       <property name="text">
+        <string>Clear Form</string>
+       </property>
+      </widget>
+     </item>
+    </layout>
+   </widget>
+   <widget class="QTableWidget" name="tableWidget_students">
+    <property name="geometry">
+     <rect>
+      <x>310</x>
+      <y>230</y>
+      <width>621</width>
+      <height>351</height>
+     </rect>
+    </property>
+    <property name="styleSheet">
+     <string notr="true">QMainWindow {
+    background-color: #2a1a1f;
+}
+
+QWidget#centralwidget {
+    background: qlineargradient(x1:0, y1:0, x2:1, y2:1,
+                stop:0 #fff5f7, stop:1 #ffeef2);
+}
+
+/* Group Boxes */
+QGroupBox {
+    background-color: #ffffff;
+    border: 2px solid #d9a3b3;
+    border-radius: 10px;
+    margin-top: 15px;
+    padding: 20px;
+    font-weight: bold;
+    font-size: 15px;
+}
+
+QGroupBox::title {
+    color: #8b3a62;
+    subcontrol-origin: margin;
+    left: 15px;
+    padding: 0 8px;
+    background-color: white;
+    font-size: 15px;
+    font-weight: bold;
+}
+
+/* Line Edits */
+QLineEdit {
+    background-color: #ffffff;
+    border: 2px solid #d9a3b3;
+    border-radius: 6px;
+    padding: 10px;
+    font-size: 14px;
+    font-weight: 500;
+    color: #4a2c3a;
+}
+
+QLineEdit:focus {
+    border: 2px solid #c9475e;
+    background-color: #fff5f7;
+}
+
+/* Double Spin Boxes */
+QDoubleSpinBox {
+    background-color: #ffffff;
+    border: 2px solid #d9a3b3;
+    border-radius: 6px;
+    padding: 8px;
+    font-size: 14px;
+    font-weight: 500;
+    color: #4a2c3a;
+}
+
+QDoubleSpinBox:focus {
+    border: 2px solid #c9475e;
+    background-color: #fff5f7;
+}
+
+QDoubleSpinBox::up-button, QDoubleSpinBox::down-button {
+    background-color: #ffe8ee;
+    border-radius: 3px;
+    width: 20px;
+}
+
+/* Labels - خط أكبر وعريض */
+QLabel {
+    color: #5a3a4a;
+    font-size: 14px;
+    font-weight: bold;
+    background-color: transparent;
+}
+
+/* Table Widget */
+QTableWidget {
+    background-color: white;
+    border: 2px solid #d9a3b3;
+    border-radius: 10px;
+    gridline-color: #ffe8ee;
+    font-size: 13px;
+    color: #4a2c3a;
+}
+
+QTableWidget::item {
+    padding: 12px;
+    border-bottom: 1px solid #ffe8ee;
+    font-size: 13px;
+}
+
+QTableWidget::item:selected {
+    background-color: #c9475e;
+    color: white;
+    font-weight: bold;
+}
+
+/* Table Headers - خط أكبر */
+QHeaderView::section {
+    background: qlineargradient(x1:0, y1:0, x2:0, y2:1,
+                stop:0 #c9475e, stop:1 #8b3a62);
+    color: white;
+    padding: 12px;
+    border: none;
+    font-weight: bold;
+    font-size: 14px;
+}</string>
+    </property>
+    <column>
+     <property name="text">
+      <string>Roll Number</string>
+     </property>
+    </column>
+    <column>
+     <property name="text">
+      <string>Name</string>
+     </property>
+    </column>
+    <column>
+     <property name="text">
+      <string>Contact Info</string>
+     </property>
+    </column>
+    <column>
+     <property name="text">
+      <string>Grade</string>
+     </property>
+    </column>
+    <column>
+     <property name="text">
+      <string>Attendance %</string>
+     </property>
+    </column>
+   </widget>
+   <widget class="QWidget" name="horizontalLayoutWidget_2">
+    <property name="geometry">
+     <rect>
+      <x>200</x>
+      <y>600</y>
+      <width>807</width>
+      <height>47</height>
+     </rect>
+    </property>
+    <layout class="QHBoxLayout" name="horizontalLayout">
+     <item>
+      <widget class="QPushButton" name="btn_sortRoll">
+       <property name="styleSheet">
+        <string notr="true">QPushButton {
+    background: qlineargradient(x1:0, y1:0, x2:1, y2:0,
+                stop:0 #c9475e, stop:1 #8b3a62);
+    border: none;
+    border-radius: 8px;
+    padding: 12px 24px;
+    font-size: 13px;
+    font-weight: bold;
+    color: white;
+    border: 2px solid #a53f5d;
+}
+
+QPushButton:hover {
+    background: qlineargradient(x1:0, y1:0, x2:1, y2:0,
+                stop:0 #d9576e, stop:1 #9b4a72);
+}
+
+QPushButton:pressed {
+    background: qlineargradient(x1:0, y1:0, x2:1, y2:0,
+                stop:0 #b9374e, stop:1 #7b2a52);
+    padding: 13px 23px 11px 25px;
+}</string>
+       </property>
+       <property name="text">
+        <string>Sort by Roll Number</string>
+       </property>
+      </widget>
+     </item>
+     <item>
+      <widget class="QPushButton" name="btn_sortGrade">
+       <property name="styleSheet">
+        <string notr="true">QPushButton {
+    background: qlineargradient(x1:0, y1:0, x2:1, y2:0,
+                stop:0 #c9475e, stop:1 #8b3a62);
+    border: none;
+    border-radius: 8px;
+    padding: 12px 24px;
+    font-size: 13px;
+    font-weight: bold;
+    color: white;
+    border: 2px solid #a53f5d;
+}
+
+QPushButton:hover {
+    background: qlineargradient(x1:0, y1:0, x2:1, y2:0,
+                stop:0 #d9576e, stop:1 #9b4a72);
+}
+
+QPushButton:pressed {
+    background: qlineargradient(x1:0, y1:0, x2:1, y2:0,
+                stop:0 #b9374e, stop:1 #7b2a52);
+    padding: 13px 23px 11px 25px;
+}</string>
+       </property>
+       <property name="text">
+        <string>Sort by Grade</string>
+       </property>
+      </widget>
+     </item>
+     <item>
+      <widget class="QPushButton" name="btn_sortAttendance">
+       <property name="styleSheet">
+        <string notr="true">QPushButton {
+    background: qlineargradient(x1:0, y1:0, x2:1, y2:0,
+                stop:0 #c9475e, stop:1 #8b3a62);
+    border: none;
+    border-radius: 8px;
+    padding: 12px 24px;
+    font-size: 13px;
+    font-weight: bold;
+    color: white;
+    border: 2px solid #a53f5d;
+}
+
+QPushButton:hover {
+    background: qlineargradient(x1:0, y1:0, x2:1, y2:0,
+                stop:0 #d9576e, stop:1 #9b4a72);
+}
+
+QPushButton:pressed {
+    background: qlineargradient(x1:0, y1:0, x2:1, y2:0,
+                stop:0 #b9374e, stop:1 #7b2a52);
+    padding: 13px 23px 11px 25px;
+}</string>
+       </property>
+       <property name="text">
+        <string>Sort by Attendance</string>
+       </property>
+      </widget>
+     </item>
+     <item>
+      <widget class="QPushButton" name="btn_export">
+       <property name="styleSheet">
+        <string notr="true">QPushButton {
+    background: qlineargradient(x1:0, y1:0, x2:1, y2:0,
+                stop:0 #c9475e, stop:1 #8b3a62);
+    border: none;
+    border-radius: 8px;
+    padding: 12px 24px;
+    font-size: 13px;
+    font-weight: bold;
+    color: white;
+    border: 2px solid #a53f5d;
+}
+
+QPushButton:hover {
+    background: qlineargradient(x1:0, y1:0, x2:1, y2:0,
+                stop:0 #d9576e, stop:1 #9b4a72);
+}
+
+QPushButton:pressed {
+    background: qlineargradient(x1:0, y1:0, x2:1, y2:0,
+                stop:0 #b9374e, stop:1 #7b2a52);
+    padding: 13px 23px 11px 25px;
+}</string>
+       </property>
+       <property name="text">
+        <string>Export to CSV</string>
+       </property>
+      </widget>
+     </item>
+     <item>
+      <widget class="QPushButton" name="btn_import">
+       <property name="styleSheet">
+        <string notr="true">QPushButton {
+    background: qlineargradient(x1:0, y1:0, x2:1, y2:0,
+                stop:0 #c9475e, stop:1 #8b3a62);
+    border: none;
+    border-radius: 8px;
+    padding: 12px 24px;
+    font-size: 13px;
+    font-weight: bold;
+    color: white;
+    border: 2px solid #a53f5d;
+}
+
+QPushButton:hover {
+    background: qlineargradient(x1:0, y1:0, x2:1, y2:0,
+                stop:0 #d9576e, stop:1 #9b4a72);
+}
+
+QPushButton:pressed {
+    background: qlineargradient(x1:0, y1:0, x2:1, y2:0,
+                stop:0 #b9374e, stop:1 #7b2a52);
+    padding: 13px 23px 11px 25px;
+}</string>
+       </property>
+       <property name="text">
+        <string>Import from CSV</string>
+       </property>
+      </widget>
+     </item>
+    </layout>
+   </widget>
+  </widget>
+  <widget class="QMenuBar" name="menubar">
+   <property name="geometry">
+    <rect>
+     <x>0</x>
+     <y>0</y>
+     <width>1079</width>
+     <height>25</height>
+    </rect>
+   </property>
+  </widget>
+  <widget class="QStatusBar" name="statusbar"/>
+ </widget>
+ <resources/>
+ <connections/>
+</ui>
